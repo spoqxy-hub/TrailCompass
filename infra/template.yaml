@@ -1,0 +1,308 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: TrailCompass authenticated telemetry, buddy stream, and return-time escalation
+Parameters:
+  Prefix:
+    Type: String
+    Default: TrailCompass
+    AllowedPattern: '[A-Za-z][A-Za-z0-9]{2,28}'
+  AlertMode:
+    Type: String
+    AllowedValues: [DRY_RUN, LIVE]
+    Default: DRY_RUN
+  ApprovedDestinations:
+    Type: String
+    Default: ''
+    NoEcho: true
+    Description: Comma-separated approved E.164 emergency contacts. Empty denies all destinations.
+  SmsIdentity:
+    Type: String
+    Default: ''
+  VoiceIdentity:
+    Type: String
+    Default: ''
+  AvalancheModelName:
+    Type: String
+    Default: ''
+    Description: Optional existing SageMaker model with the TrailCompass JSON contract.
+Conditions:
+  HasModel: !Not [!Equals [!Ref AvalancheModelName, '']]
+Resources:
+  Pool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub '${Prefix}Explorers'
+      AdminCreateUserConfig: {AllowAdminCreateUserOnly: true}
+      AutoVerifiedAttributes: [email]
+      UsernameAttributes: [email]
+      Policies:
+        PasswordPolicy: {MinimumLength: 12, RequireUppercase: true, RequireLowercase: true, RequireNumbers: true, RequireSymbols: true}
+  BrowserClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref Pool
+      ClientName: TrailCompassBrowser
+      GenerateSecret: false
+      PreventUserExistenceErrors: ENABLED
+      ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      EnableTokenRevocation: true
+  Trails:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${Prefix}Trails'
+      BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: {PointInTimeRecoveryEnabled: true}
+      AttributeDefinitions: [{AttributeName: PK, AttributeType: S}, {AttributeName: SK, AttributeType: S}]
+      KeySchema: [{AttributeName: PK, KeyType: HASH}, {AttributeName: SK, KeyType: RANGE}]
+  UserSessions:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${Prefix}UserSessions'
+      BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: {PointInTimeRecoveryEnabled: true}
+      AttributeDefinitions: [{AttributeName: PK, AttributeType: S}, {AttributeName: SK, AttributeType: S}]
+      KeySchema: [{AttributeName: PK, KeyType: HASH}, {AttributeName: SK, KeyType: RANGE}]
+  HazardAlerts:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${Prefix}HazardAlerts'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: PK, AttributeType: S}, {AttributeName: SK, AttributeType: S}]
+      KeySchema: [{AttributeName: PK, KeyType: HASH}, {AttributeName: SK, KeyType: RANGE}]
+      TimeToLiveSpecification: {AttributeName: ttl, Enabled: true}
+  Buddies:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${Prefix}Buddies'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: PK, AttributeType: S}, {AttributeName: SK, AttributeType: S}]
+      KeySchema: [{AttributeName: PK, KeyType: HASH}, {AttributeName: SK, KeyType: RANGE}]
+      TimeToLiveSpecification: {AttributeName: ttl, Enabled: true}
+  DeliveryLedger:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${Prefix}Deliveries'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: PK, AttributeType: S}, {AttributeName: SK, AttributeType: S}]
+      KeySchema: [{AttributeName: PK, KeyType: HASH}, {AttributeName: SK, KeyType: RANGE}]
+      TimeToLiveSpecification: {AttributeName: ttl, Enabled: true}
+  TrailCaches:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  Positions:
+    Type: AWS::Kinesis::Stream
+    Properties:
+      Name: !Sub '${Prefix}Positions'
+      StreamModeDetails: {StreamMode: ON_DEMAND}
+      RetentionPeriodHours: 24
+      StreamEncryption: {EncryptionType: KMS, KeyId: alias/aws/kinesis}
+  PositionConsumer:
+    Type: AWS::Serverless::Function
+    Metadata: {BuildMethod: esbuild}
+    Properties:
+      CodeUri: lambda/
+      Handler: buddies.consume
+      Runtime: nodejs22.x
+      Timeout: 40
+      MemorySize: 256
+      Environment: {Variables: {BUDDIES: !Ref Buddies}}
+      Policies:
+        - DynamoDBWritePolicy: {TableName: !Ref Buddies}
+      Events:
+        PositionBatch:
+          Type: Kinesis
+          Properties:
+            Stream: !GetAtt Positions.Arn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 40
+            BisectBatchOnFunctionError: true
+            MaximumRecordAgeInSeconds: 1800
+  Roster:
+    Type: AWS::Serverless::Function
+    Metadata: {BuildMethod: esbuild}
+    Properties:
+      CodeUri: lambda/
+      Handler: buddies.roster
+      Runtime: nodejs22.x
+      Timeout: 10
+      Environment: {Variables: {BUDDIES: !Ref Buddies}}
+      Policies:
+        - DynamoDBReadPolicy: {TableName: !Ref Buddies}
+  Api:
+    Type: AWS::AppSync::GraphQLApi
+    Properties:
+      Name: !Sub '${Prefix}Groups'
+      AuthenticationType: AMAZON_COGNITO_USER_POOLS
+      UserPoolConfig:
+        UserPoolId: !Ref Pool
+        DefaultAction: ALLOW
+        AwsRegion: !Ref AWS::Region
+  ApiSchema:
+    Type: AWS::AppSync::GraphQLSchema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      Definition: |
+        type Buddy { id: ID!, name: String!, lat: Float!, lon: Float!, alt: Float!, battery: Int!, status: String!, at: Float! }
+        type Query { groupPositions(code: String!): [Buddy!]! }
+        schema { query: Query }
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: appsync.amazonaws.com}
+            Action: 'sts:AssumeRole'
+      Policies:
+        - PolicyName: ReadGroupPositions
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: 'lambda:InvokeFunction'
+                Resource: !GetAtt Roster.Arn
+  RosterSource:
+    Type: AWS::AppSync::DataSource
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      Name: GroupRoster
+      Type: AWS_LAMBDA
+      LambdaConfig: {LambdaFunctionArn: !GetAtt Roster.Arn}
+      ServiceRoleArn: !GetAtt ApiRole.Arn
+  RosterQuery:
+    Type: AWS::AppSync::Resolver
+    DependsOn: ApiSchema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      TypeName: Query
+      FieldName: groupPositions
+      DataSourceName: !GetAtt RosterSource.Name
+  ReturnWarnings:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: TrailCompass return reminders
+  FailedDeliveries:
+    Type: AWS::SQS::Queue
+    Properties:
+      SqsManagedSseEnabled: true
+      MessageRetentionPeriod: 604800
+  Rescue:
+    Type: AWS::Serverless::Function
+    Metadata: {BuildMethod: esbuild}
+    Properties:
+      CodeUri: lambda/
+      Handler: rescue.handler
+      Runtime: nodejs22.x
+      Timeout: 90
+      MemorySize: 256
+      DeadLetterQueue: {Type: SQS, TargetArn: !GetAtt FailedDeliveries.Arn}
+      Environment:
+        Variables:
+          SESSIONS: !Ref UserSessions
+          LEDGER: !Ref DeliveryLedger
+          WARNINGS: !Ref ReturnWarnings
+          MODE: !Ref AlertMode
+          CONTACTS: !Ref ApprovedDestinations
+          SMS_ID: !Ref SmsIdentity
+          VOICE_ID: !Ref VoiceIdentity
+      Policies:
+        - DynamoDBReadPolicy: {TableName: !Ref UserSessions}
+        - DynamoDBCrudPolicy: {TableName: !Ref DeliveryLedger}
+        - SNSPublishMessagePolicy: {TopicName: !GetAtt ReturnWarnings.TopicName}
+        - SQSSendMessagePolicy: {QueueName: !GetAtt FailedDeliveries.QueueName}
+        - Statement:
+            - Effect: Allow
+              Action: ['sms-voice:SendTextMessage', 'sms-voice:SendVoiceMessage']
+              Resource: '*'
+  BeaconRule:
+    Type: AWS::IoT::TopicRule
+    Properties:
+      TopicRulePayload:
+        RuleDisabled: false
+        AwsIotSqlVersion: '2016-03-23'
+        Sql: "SELECT * FROM 'trailcompass/sos/+'"
+        Actions:
+          - Lambda: {FunctionArn: !GetAtt Rescue.Arn}
+  AllowBeaconRule:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref Rescue
+      Principal: iot.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !GetAtt BeaconRule.Arn
+  ReturnTimeEscalationStateMachine:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Type: STANDARD
+      Name: !Sub '${Prefix}ReturnTimeEscalationStateMachine'
+      DefinitionUri: return.asl.json
+      DefinitionSubstitutions: {RescueArn: !GetAtt Rescue.Arn}
+      Policies:
+        - LambdaInvokePolicy: {FunctionName: !Ref Rescue}
+  PlanPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Attach only to the TrailCompass Next.js server role
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: ['dynamodb:PutItem', 'dynamodb:DescribeTable']
+            Resource: [!GetAtt Trails.Arn,!GetAtt UserSessions.Arn,!GetAtt HazardAlerts.Arn]
+          - Effect: Allow
+            Action: ['kinesis:PutRecord', 'kinesis:DescribeStreamSummary']
+            Resource: !GetAtt Positions.Arn
+          - Effect: Allow
+            Action: ['states:StartExecution', 'states:DescribeStateMachine']
+            Resource: !Sub 'arn:${AWS::Partition}:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${Prefix}ReturnTimeEscalationStateMachine'
+          - Effect: Allow
+            Action: iot:Publish
+            Resource:
+              - !Sub 'arn:${AWS::Partition}:iot:${AWS::Region}:${AWS::AccountId}:topic/trailcompass/sos/*'
+              - !Sub 'arn:${AWS::Partition}:iot:${AWS::Region}:${AWS::AccountId}:topic/trailcompass/buddy/*'
+          - Effect: Allow
+            Action: s3:ListBucket
+            Resource: !GetAtt TrailCaches.Arn
+          - Effect: Allow
+            Action: ['s3:PutObject', 's3:GetObject']
+            Resource: !Sub '${TrailCaches.Arn}/*'
+          - Effect: Allow
+            Action: sagemaker:InvokeEndpoint
+            Resource: !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:endpoint/${Prefix}-snow'
+  RiskConfig:
+    Type: AWS::SageMaker::EndpointConfig
+    Condition: HasModel
+    Properties:
+      ProductionVariants:
+        - ModelName: !Ref AvalancheModelName
+          VariantName: Serverless
+          ServerlessConfig: {MemorySizeInMB: 2048, MaxConcurrency: 5}
+  RiskEndpoint:
+    Type: AWS::SageMaker::Endpoint
+    Condition: HasModel
+    Properties:
+      EndpointName: !Sub '${Prefix}-snow'
+      EndpointConfigName: !GetAtt RiskConfig.EndpointConfigName
+Outputs:
+  CognitoPool: {Value: !Ref Pool}
+  CognitoClient: {Value: !Ref BrowserClient}
+  GraphQLUrl: {Value: !GetAtt Api.GraphQLUrl}
+  ServerPolicy: {Value: !Ref PlanPolicy}
+  ReturnWorkflow: {Value: !Ref ReturnTimeEscalationStateMachine}
+  StreamName: {Value: !Ref Positions}
+  TrailCacheBucket: {Value: !Ref TrailCaches}
+  WarningTopic: {Value: !Ref ReturnWarnings}
+  FailureQueue: {Value: !Ref FailedDeliveries}
+  RiskName: {Condition: HasModel, Value: !Sub '${Prefix}-snow'}

@@ -1,0 +1,1263 @@
+@media (min-width: 1650px) and (min-height: 950px) {
+  :root {
+    --header: 80px;
+    --gutter: 32px;
+    --side: 372px;
+  }
+  .topbar {
+    padding: 0 33px;
+  }
+  .trip-cover {
+    height: 158px;
+    padding: 20px 24px 0;
+  }
+  .card-info {
+    padding: 2px 24px 24px;
+  }
+  .stat-grid {
+    row-gap: 23px;
+  }
+  .profile-button {
+    margin: 20px 0 22px;
+  }
+  .profile svg {
+    height: 85px;
+  }
+  .measure strong {
+    font-size: 27px;
+  }
+  .safety-card button {
+    height: 59px;
+  }
+}
+@media (max-width: 1320px) {
+  :root {
+    --gutter: 23px;
+    --side: 330px;
+    --header: 70px;
+  }
+  .topbar {
+    padding: 0 23px;
+    gap: 22px;
+  }
+  .device-info {
+    gap: 16px;
+  }
+  .nav-tabs {
+    gap: 22px;
+    margin-left: 1vw;
+  }
+  .nav-tabs button {
+    padding-inline: 4px;
+    gap: 8px;
+  }
+  .gps b {
+    display: none;
+  }
+  .tool-dock:not(.pick-prompt) > button {
+    padding: 0 17px;
+  }
+}
+@media (max-width: 1139px) {
+  :root {
+    --side: 302px;
+    --gutter: 18px;
+    --header: 66px;
+  }
+  .topbar {
+    padding: 0 19px;
+    gap: 12px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand svg {
+    width: 37px;
+  }
+  .brand span {
+    font-size: 21px;
+  }
+  .nav-tabs {
+    gap: 12px;
+    margin-left: 0;
+  }
+  .nav-tabs button {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .nav-tabs button svg {
+    width: 17px;
+  }
+  .device-info {
+    gap: 12px;
+  }
+  .top-divider {
+    display: none;
+  }
+  .gear {
+    margin-right: 0;
+  }
+  .sos-button {
+    min-width: 87px;
+    min-height: 40px;
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  .battery-level {
+    display: none;
+  }
+  .device-info .gps {
+    font-size: 12px;
+  }
+  .trip-cover {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .card-info {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .stat-grid {
+    column-gap: 15px;
+  }
+  .measure strong {
+    font-size: 23px;
+  }
+  .safety-card {
+    padding: 0 16px;
+  }
+  .safety-card button {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .risk-badge {
+    font-size: 11.5px;
+  }
+  .record-actions {
+    gap: 9px;
+  }
+  .record-actions button {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .compass {
+    width: 119px;
+  }
+  .degree {
+    font-size: 13px;
+  }
+  .map-controls {
+    gap: 10px;
+  }
+  .tool-dock {
+    left: 55%;
+    height: 55px;
+    font-size: 13px;
+  }
+  .tool-dock:not(.pick-prompt) > button {
+    padding: 0 14px;
+    gap: 7px;
+  }
+  .tool-dock button b {
+    display: none;
+  }
+  .tool-dock button span::first-letter {
+    text-transform: uppercase;
+  }
+  .position-chip {
+    font-size: 11px;
+    gap: 6px;
+    padding: 9px;
+  }
+  .map-credits {
+    gap: 10px;
+  }
+  .map-credits button {
+    font-size: 9px;
+  }
+}
+@media (min-width: 761px) and (max-height: 805px) {
+  :root {
+    --header: 66px;
+    --gutter: 20px;
+    --side: 324px;
+  }
+  .trip-cover {
+    height: 129px;
+    padding: 16px 20px 0;
+  }
+  .card-tools {
+    margin-bottom: 10px;
+  }
+  .trip-title h1 {
+    font-size: 24px;
+  }
+  .region {
+    margin-top: 4px;
+  }
+  .card-info {
+    padding: 0 20px 19px;
+  }
+  .stat-grid {
+    row-gap: 16px;
+    column-gap: 20px;
+  }
+  .measure strong {
+    font-size: 24px;
+    margin-top: 4px;
+  }
+  .measure > div {
+    font-size: 12px;
+  }
+  .profile-button {
+    margin: 13px 0 16px;
+  }
+  .profile:not(.big) svg {
+    height: 66px;
+  }
+  .profile-ticks {
+    margin-top: 3px;
+  }
+  .record-actions button {
+    height: 43px;
+    min-height: 40px;
+  }
+  .safety-card {
+    margin-top: 13px;
+    padding: 0 18px;
+  }
+  .safety-card button {
+    height: 51px;
+  }
+  .compass {
+    width: 122px;
+  }
+  .degree {
+    margin-top: 5px;
+  }
+  .tool-dock {
+    height: 56px;
+  }
+}
+@media (min-width: 761px) and (max-height: 719px) {
+  :root {
+    --gutter: 16px;
+    --header: 62px;
+    --side: 307px;
+  }
+  .trip-cover {
+    height: 111px;
+    padding: 12px 17px 0;
+  }
+  .trip-title h1 {
+    font-size: 23px;
+  }
+  .trip-title {
+    min-height: 28px;
+  }
+  .region {
+    font-size: 12px;
+  }
+  .card-tools {
+    margin-bottom: 7px;
+  }
+  .card-info {
+    padding: 0 17px 16px;
+  }
+  .stat-grid {
+    row-gap: 12px;
+  }
+  .measure strong {
+    font-size: 22px;
+  }
+  .profile-button {
+    margin: 9px 0 14px;
+  }
+  .profile:not(.big) svg {
+    height: 56px;
+  }
+  .safety-card {
+    margin-top: 11px;
+  }
+  .safety-card button {
+    height: 46px;
+  }
+  .compass {
+    width: 103px;
+  }
+  .degree {
+    line-height: 25px;
+  }
+  .map-controls {
+    gap: 9px;
+    top: 56%;
+  }
+  .map-controls button,
+  .map-controls > * {
+    width: 44px;
+  }
+  .map-controls button {
+    height: 44px;
+  }
+  .map-controls > .panel-surface button {
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (min-width: 761px) and (max-height: 620px) {
+  .position-chip {
+    display: none;
+  }
+  .profile-button {
+    display: none;
+  }
+  .record-actions {
+    margin-top: 12px;
+  }
+  .trip-collapse {
+    opacity: 1 !important;
+  }
+  .safety-card {
+    display: none;
+  }
+  .compass {
+    width: 87px;
+  }
+  .map-controls {
+    top: auto;
+    bottom: 35px;
+    transform: none;
+    display: flex;
+  }
+  .zoom-controls,
+  .map-controls > .zoom-controls {
+    display: flex;
+    width: 88px;
+  }
+  .zoom-controls button:before,
+  .map-credits {
+    display: none;
+  }
+  .map-controls > .zoom-controls button {
+    width: 43px;
+  }
+  .tool-dock {
+    left: 50%;
+    height: 48px;
+  }
+  .tool-dock:not(.pick-prompt) > button {
+    font-size: 12px;
+    padding: 0 12px;
+  }
+  .tool-dock b {
+    display: none;
+  }
+  .tool-dock span::first-letter {
+    text-transform: uppercase;
+  }
+}
+@media (min-width: 761px) and (max-height: 480px) {
+  .trip-card .card-info .stat-grid,
+  .region {
+    display: none;
+  }
+  .trip-cover {
+    height: 86px;
+  }
+  .record-actions {
+    margin-top: 8px;
+  }
+  .map-controls {
+    bottom: 16px;
+  }
+  .tool-dock {
+    left: 17px;
+    translate: 0;
+  }
+  .trip-collapse {
+    opacity: 1 !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 969px) {
+  :root {
+    --gutter: 16px;
+    --side: 278px;
+  }
+  .nav-tabs {
+    gap: 11px;
+  }
+  .nav-tabs button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .nav-tabs button svg {
+    display: none;
+  }
+  .brand svg {
+    width: 31px;
+  }
+  .brand span {
+    font-size: 19px;
+  }
+  .device-info {
+    gap: 7px;
+  }
+  .gps span {
+    display: none;
+  }
+  .sos-button {
+    min-width: 75px;
+    min-height: 37px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .device-info .gps {
+    width: 32px;
+  }
+  .trip-cover {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .trip-title h1 {
+    font-size: 22px;
+  }
+  .card-info {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .stat-grid {
+    column-gap: 13px;
+  }
+  .measure strong {
+    font-size: 21px;
+  }
+  .safety-card {
+    padding: 0 12px;
+  }
+  .safety-card button {
+    gap: 6px;
+    font-size: 12.5px;
+  }
+  .safety-card button svg:first-child {
+    width: 16px;
+  }
+  .safety-card button svg:last-child {
+    width: 15px;
+  }
+  .risk-badge {
+    font-size: 11px;
+    padding: 0 7px;
+  }
+  .record-actions button {
+    padding: 0 7px;
+    font-size: 12.5px;
+  }
+  .compass {
+    width: 106px;
+  }
+  .map-credits span:not(.scale) {
+    display: none;
+  }
+  .map-credits {
+    gap: 9px;
+  }
+  .position-chip {
+    font-size: 10.5px;
+  }
+  .position-chip svg:last-child {
+    display: none;
+  }
+  .guide-banner,
+  .warning-banner,
+  .map-callout,
+  .slope-key {
+    left: 60%;
+  }
+  .guide-banner {
+    padding: 11px 14px;
+    gap: 10px;
+  }
+  .tool-dock:not(.pick-prompt) > button {
+    padding: 0 11px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --header: calc(59px + env(safe-area-inset-top, 0px));
+    --gutter: 14px;
+    --side: calc(100% - 24px);
+    --nav: calc(60px + var(--safe-bottom));
+  }
+  .topbar {
+    gap: 6px;
+    justify-content: space-between;
+    padding: env(safe-area-inset-top, 0px) 14px 0;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand span {
+    font-size: 19px;
+    letter-spacing: -0.9px;
+  }
+  .brand svg {
+    width: 33px;
+    height: 29px;
+  }
+  .device-info {
+    gap: 10px;
+  }
+  .gear {
+    width: 28px;
+    height: 38px;
+  }
+  .gear svg {
+    width: 19px;
+  }
+  .gps b,
+  .top-divider,
+  .device-info .battery-level {
+    display: none;
+  }
+  .device-info .gps {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .gps svg {
+    width: 17px;
+  }
+  .sos-button {
+    font-size: 13px;
+    gap: 6px;
+    min-width: 73px;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 10px;
+  }
+  .sos-button svg {
+    width: 18px;
+  }
+  .nav-tabs {
+    border-top: 1px solid #364456;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav);
+    z-index: 20;
+    display: flex;
+    padding-bottom: var(--safe-bottom);
+    background: var(--deep);
+    margin: 0;
+    gap: 0;
+  }
+  .nav-tabs button {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 11px;
+    gap: 4px;
+    padding: 0;
+    flex: 1;
+  }
+  .nav-tabs button svg {
+    width: 20px;
+    height: 20px;
+  }
+  .nav-tabs button.active:after {
+    top: 0;
+    bottom: auto;
+    left: 26%;
+    right: 26%;
+    border-radius: 0 0 3px 3px;
+    height: 2px;
+  }
+  .map-screen {
+    bottom: var(--nav);
+    --stack: 182px;
+  }
+  .map-screen.compact-trip {
+    --stack: 51px;
+  }
+  .trail-map {
+    bottom: 165px;
+  }
+  .compact-trip .trail-map {
+    bottom: 22px;
+  }
+  .trip-stack {
+    position: absolute;
+    inset: auto 0 0;
+    width: auto;
+    height: var(--stack);
+  }
+  .safety-card,
+  .card-info .profile-button,
+  .trip-cover .region,
+  .position-chip {
+    display: none;
+  }
+  .trip-stack .trip-card {
+    border-radius: 19px 19px 0 0;
+    height: 100%;
+  }
+  .trip-cover {
+    height: 53px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 12px 0 16px;
+  }
+  .trip-cover:before {
+    opacity: 0.52;
+    background-position: 50% 28%;
+  }
+  .trip-cover:after {
+    background:
+      linear-gradient(90deg, #111d2c80, #111d2c22),
+      linear-gradient(180deg, #111d2c40 0%, #111d2c55 48%, #111d2c 100%);
+  }
+  .card-tools,
+  .collapsed .card-tools {
+    order: 1;
+    margin: 0;
+    gap: 4px;
+    align-items: center;
+    flex-shrink: 0;
+    align-self: auto;
+  }
+  .record-tag {
+    font-size: 9px;
+    letter-spacing: 0.64px;
+    line-height: 20px;
+    padding: 0 7px;
+    gap: 5px;
+  }
+  .record-tag i {
+    width: 6px;
+    height: 6px;
+  }
+  .card-tools .trip-collapse {
+    order: 2;
+    opacity: 1;
+  }
+  .card-tools .icon-button {
+    width: 25px;
+  }
+  .card-tools .more svg {
+    width: 20px;
+  }
+  .trip-title h1,
+  .collapsed .trip-title h1 {
+    font-size: 19px;
+    letter-spacing: -0.59px;
+  }
+  .trip-title {
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  .collapsed .trip-cover {
+    height: 100%;
+    padding: 0 12px 0 16px;
+  }
+  .card-info {
+    padding: 3px 16px 14px;
+    height: calc(100% - 53px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .stat-grid {
+    grid-template-columns: 1fr 1.2fr 1fr 0.85fr;
+    column-gap: 8px;
+    margin: 3px 0 0;
+  }
+  .measure > div {
+    font-size: 10.7px;
+    gap: 4px;
+    line-height: 16px;
+  }
+  .measure > div svg {
+    width: 12px;
+    height: 12px;
+  }
+  .measure strong {
+    font-size: 18px;
+    font-weight: 630;
+    letter-spacing: -0.75px;
+    margin-top: 6px;
+  }
+  .measure strong small {
+    font-size: 11px;
+    margin-left: 3px;
+  }
+  .record-actions button {
+    height: 43px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+  .compass-button {
+    top: 12px;
+    left: 11px;
+    right: auto;
+  }
+  .compass {
+    width: 91px;
+  }
+  .degree {
+    font-size: 11px;
+    padding: 0 10px;
+    line-height: 23px;
+    margin-top: 2px;
+    gap: 4px;
+  }
+  .degree b {
+    font-size: 11px;
+  }
+  .map-controls {
+    right: 13px;
+    top: auto;
+    bottom: calc(var(--stack) + 88px);
+    transform: none;
+    gap: 9px;
+  }
+  .map-controls button,
+  .map-controls > * {
+    width: 42px;
+  }
+  .map-controls button {
+    height: 42px;
+    border-radius: 12px;
+  }
+  .map-controls button svg {
+    width: 20px;
+  }
+  .map-controls > .panel-surface button {
+    width: 40px;
+    height: 39px;
+  }
+  .map-controls > .zoom-controls {
+    border-radius: 12px;
+  }
+  .tool-dock {
+    bottom: calc(var(--stack) + 22px);
+    left: 50%;
+    translate: -50% 0;
+    max-width: calc(100vw - 30px);
+    font-size: 12px;
+    padding: 4px;
+    border-radius: 15px;
+    height: 47px;
+  }
+  .tool-dock:not(.pick-prompt) > button {
+    font-size: 12.5px;
+    padding: 0 15px;
+    height: 100%;
+    gap: 6px;
+    letter-spacing: -0.2px;
+  }
+  .tool-dock button svg {
+    width: 18px;
+  }
+  .tool-dock.pick-prompt {
+    height: 48px;
+    padding-left: 13px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .map-credits {
+    top: 13px;
+    bottom: auto;
+    right: 12px;
+    left: auto;
+    align-items: center;
+    gap: 10px;
+    flex-direction: row;
+  }
+  .map-credits button {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    color: var(--night);
+    font-size: 10px;
+  }
+  .map-credits button span {
+    display: none;
+  }
+  .map-credits .scale {
+    max-width: 72px;
+    font-size: 10px;
+  }
+  .trail-map button.buddy {
+    width: 34px;
+    height: 34px;
+  }
+  .buddy > i {
+    height: 11px;
+    width: 11px;
+  }
+  .trail-map .map-marker.buddy span {
+    font-size: 10px;
+    line-height: 16px;
+    padding: 1px 6px;
+  }
+  .trail-map button.my-position {
+    width: 40px;
+    height: 40px;
+  }
+  .my-position .orientation i {
+    width: 68px;
+    height: 49px;
+    bottom: calc(50% + 21px);
+  }
+  .my-position .orientation svg {
+    width: 24px;
+  }
+  .trail-map button.origin,
+  .trail-map button.summit {
+    width: 32px;
+    height: 32px;
+    border-width: 2.5px;
+  }
+  .trail-map .origin svg,
+  .trail-map .summit svg {
+    width: 16px;
+  }
+  .trail-map .summit span {
+    font-size: 11px;
+    line-height: 13px;
+    left: auto;
+    right: -10px;
+    top: auto;
+    bottom: calc(100% + 6px);
+    text-align: right;
+  }
+  .summit span small {
+    font-size: 10px;
+  }
+  .trail-map .origin span {
+    font-size: 10px;
+    line-height: 17px;
+  }
+  .trail-map .alert-marker {
+    scale: 0.88;
+    transform-origin: left top;
+  }
+  .trail-map button.map-marker.WILDLIFE {
+    width: 30px;
+    height: 30px;
+  }
+  .slope-key {
+    top: 46px;
+    right: 12px;
+    left: auto;
+    transform: none;
+    font-size: 10px;
+    gap: 7px;
+    padding: 6px 9px;
+    z-index: 3;
+  }
+  .slope-key i {
+    width: 7px;
+    height: 7px;
+  }
+  .slope-key span {
+    gap: 3px;
+  }
+  .map-callout,
+  .warning-banner,
+  .guide-banner {
+    left: auto;
+    right: 12px;
+    transform: none;
+    top: 48px;
+    font-size: 12px;
+    padding: 10px 12px;
+    gap: 7px;
+    max-width: calc(100% - 125px);
+  }
+  .guide-banner small {
+    font-size: 11px;
+  }
+  .guide-banner svg:last-child {
+    margin-left: 5px;
+  }
+  .turn-icon {
+    width: 24px;
+  }
+  .veil {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .dialog {
+    width: 100%;
+    border-radius: 23px 23px 0 0;
+    border-bottom: 0;
+    max-height: calc(100% - env(safe-area-inset-top, 0px) - 22px);
+  }
+  .dialog-heading {
+    padding: 16px 18px 14px 20px;
+  }
+  .dialog-heading h2 {
+    font-size: 20px;
+  }
+  .dialog-content {
+    padding: 20px 20px calc(21px + var(--safe-bottom));
+    gap: 16px;
+  }
+  .dialog :is(input:not([type='range']), select, textarea) {
+    font-size: 16px;
+  }
+  .dialog input::placeholder,
+  .dialog textarea::placeholder {
+    font-size: 14px;
+  }
+  .toast {
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    width: max-content;
+    max-width: 91vw;
+  }
+  .dialog .data-grid.three > div {
+    padding: 12px 9px;
+  }
+  .data-grid.three strong {
+    font-size: 14px;
+  }
+  .dialog .data-grid small {
+    font-size: 11px;
+  }
+  .sensor-compass {
+    gap: 15px;
+  }
+  .sensor-compass .compass.large {
+    width: 123px;
+  }
+  .sensor-compass h3 {
+    font-size: 18px;
+  }
+  .sensor-compass small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 470px) {
+  .device-info .gps {
+    flex-direction: column;
+    gap: 1px;
+    font-size: 9px;
+    line-height: 1.1;
+    letter-spacing: -0.2px;
+    max-width: 44px;
+  }
+  .gps span {
+    white-space: normal;
+  }
+  .device-info {
+    gap: 9px;
+  }
+  .brand span {
+    font-size: 18px;
+  }
+  .brand svg {
+    width: 31px;
+  }
+  .stat-grid {
+    column-gap: 5px;
+  }
+  .measure strong {
+    font-size: 16px;
+  }
+  .measure strong small {
+    font-size: 10px;
+  }
+  .trip-title h1,
+  .collapsed .trip-title h1 {
+    font-size: 18px;
+  }
+  .map-row {
+    gap: 10px;
+    padding: 12px;
+  }
+  .map-row .thumb {
+    width: 46px;
+    height: 51px;
+  }
+  .inline-buttons {
+    gap: 4px;
+  }
+  .map-desc strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) and (max-height: 759px) {
+  .map-screen {
+    --stack: 168px;
+  }
+  .trip-cover {
+    height: 46px;
+  }
+  .card-info {
+    height: calc(100% - 46px);
+    padding-top: 1px;
+    padding-bottom: 12px;
+  }
+  .record-actions button {
+    min-height: 38px;
+    height: 38px;
+  }
+  .measure strong {
+    margin-top: 4px;
+  }
+  .map-controls > .zoom-controls {
+    display: none;
+  }
+  .compass {
+    width: 76px;
+  }
+  .degree {
+    line-height: 20px;
+    font-size: 10px;
+  }
+  .degree b {
+    font-size: 10px;
+  }
+  .map-credits .scale {
+    max-width: 55px;
+  }
+  .tool-dock {
+    height: 44px;
+    bottom: calc(var(--stack) + 19px);
+  }
+  .map-controls {
+    bottom: calc(var(--stack) + 78px);
+  }
+  .trail-map {
+    bottom: 140px;
+  }
+}
+@media (max-width: 374px) {
+  .topbar {
+    padding-inline: 10px;
+  }
+  .device-info {
+    gap: 5px;
+  }
+  .brand span {
+    font-size: 16px;
+  }
+  .brand svg {
+    width: 27px;
+  }
+  .gps svg {
+    width: 16px;
+  }
+  .device-info .gps {
+    font-size: 8px;
+  }
+  .sos-button {
+    min-width: 66px;
+    gap: 5px;
+    padding: 0 8px;
+  }
+  .card-tools {
+    gap: 3px;
+  }
+  .trip-cover {
+    padding-inline: 12px 8px;
+  }
+  .trip-title h1,
+  .collapsed .trip-title h1 {
+    font-size: 16px;
+  }
+  .record-tag {
+    font-size: 8px;
+    line-height: 18px;
+    letter-spacing: 0.35px;
+  }
+  .card-info {
+    padding-inline: 11px;
+  }
+  .measure strong {
+    font-size: 14px;
+  }
+  .measure > div {
+    font-size: 10px;
+    gap: 3px;
+  }
+  .measure > div svg {
+    width: 10px;
+  }
+  .measure strong small {
+    font-size: 9px;
+  }
+  .tool-dock:not(.pick-prompt) > button {
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .nav-tabs button {
+    font-size: 10px;
+  }
+  .dialog-content {
+    padding-inline: 14px;
+  }
+  .data-grid.three strong {
+    font-size: 13px;
+  }
+  .dialog .data-grid small {
+    font-size: 10px;
+  }
+  .sensor-compass .compass.large {
+    width: 110px;
+  }
+  .selector button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) and (max-height: 580px) {
+  :root {
+    --header: 48px;
+    --nav: 47px;
+  }
+  .map-screen {
+    --stack: 49px;
+  }
+  .nav-tabs button {
+    font-size: 10px;
+    gap: 2px;
+  }
+  .nav-tabs button svg {
+    width: 17px;
+    height: 17px;
+  }
+  .card-info .stat-grid,
+  .map-credits,
+  .trip-cover .trip-collapse {
+    display: none;
+  }
+  .trip-cover {
+    width: 50%;
+    padding-left: 12px;
+    gap: 5px;
+  }
+  .trip-cover .record-tag {
+    display: none;
+  }
+  .card-info {
+    padding: 0 6px 0 0;
+    height: auto;
+    width: 50%;
+    justify-content: center;
+  }
+  .trip-stack .trip-card {
+    display: flex;
+    align-items: center;
+  }
+  .record-actions {
+    gap: 5px;
+  }
+  .record-actions button {
+    padding: 0 5px;
+    gap: 4px;
+    font-size: 11px;
+    min-height: 32px;
+  }
+  .record-actions button svg {
+    width: 14px;
+  }
+  .trail-map {
+    bottom: 26px;
+  }
+  .map-controls {
+    display: flex;
+    gap: 6px;
+    bottom: 72px;
+  }
+  .map-controls button {
+    width: 36px;
+    height: 36px;
+  }
+  .tool-dock {
+    left: 12px;
+    translate: 0;
+    height: 38px;
+  }
+  .tool-dock:not(.pick-prompt) > button {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+  .tool-dock button svg {
+    width: 14px;
+  }
+  .compass {
+    width: 69px;
+  }
+  .degree {
+    margin-top: 0;
+  }
+  .trip-title h1 {
+    font-size: 14px;
+  }
+}
+
+.trail-map button.my-position span.unknown-heading {
+  position: static;
+  width: 14px;
+  height: 14px;
+  min-width: 0;
+  padding: 0;
+  background: white;
+  border-radius: 50%;
+}
+@media (max-width: 470px) {
+  .gps-word {
+    display: none;
+  }
+  .gps.degraded span {
+    font-size: 8px;
+  }
+}
+@media (min-width: 970px) and (max-width: 1080px) {
+  :root {
+    --side: 305px;
+  }
+}
+@media (hover: none) {
+  .card-tools .trip-collapse {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 969px) {
+  .device-info .gps {
+    width: auto;
+    gap: 3px;
+  }
+  .device-info .gps span {
+    display: block;
+    font-size: 10px;
+  }
+  .device-info .gps .gps-word {
+    display: none;
+  }
+  .trip-cover {
+    height: 119px;
+    padding-top: 14px;
+  }
+  .trip-cover .card-tools {
+    margin-bottom: 8px;
+  }
+  .profile-button {
+    margin: 12px 0 14px;
+  }
+  .profile:not(.big) svg {
+    height: 60px;
+  }
+  .safety-card button {
+    height: 48px;
+  }
+  .stat-grid {
+    row-gap: 14px;
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "Comment": "Each return plan is bound to its deadline. Replaced plans and checked-in sessions cannot escalate.",
+  "StartAt": "Schedule",
+  "States": {
+    "Schedule": {
+      "Type": "Task",
+      "Resource": "${RescueArn}",
+      "Parameters": { "op": "check", "plan.$": "$" },
+      "ResultPath": "$.check",
+      "Retry": [
+        { "ErrorEquals": ["States.ALL"], "IntervalSeconds": 3, "MaxAttempts": 4, "BackoffRate": 2 }
+      ],
+      "Next": "WaitUntilReturn"
+    },
+    "WaitUntilReturn": { "Type": "Wait", "TimestampPath": "$.when", "Next": "ReadCheckIn" },
+    "ReadCheckIn": {
+      "Type": "Task",
+      "Resource": "${RescueArn}",
+      "Parameters": { "op": "check", "plan.$": "$" },
+      "ResultPath": "$.check",
+      "Retry": [
+        { "ErrorEquals": ["States.ALL"], "IntervalSeconds": 3, "MaxAttempts": 5, "BackoffRate": 2 }
+      ],
+      "Next": "CheckedIn"
+    },
+    "CheckedIn": {
+      "Type": "Choice",
+      "Choices": [{ "Variable": "$.check.done", "BooleanEquals": true, "Next": "Complete" }],
+      "Default": "WarnUser"
+    },
+    "WarnUser": {
+      "Type": "Task",
+      "Resource": "${RescueArn}",
+      "Parameters": { "op": "warn", "plan.$": "$" },
+      "ResultPath": null,
+      "Retry": [
+        { "ErrorEquals": ["States.ALL"], "IntervalSeconds": 2, "MaxAttempts": 3, "BackoffRate": 2 }
+      ],
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "ResultPath": "$.warningFailure", "Next": "GracePeriod" }],
+      "Next": "GracePeriod"
+    },
+    "GracePeriod": { "Type": "Wait", "Seconds": 900, "Next": "Recheck" },
+    "Recheck": {
+      "Type": "Task",
+      "Resource": "${RescueArn}",
+      "Parameters": { "op": "check", "plan.$": "$" },
+      "ResultPath": "$.check",
+      "Retry": [
+        { "ErrorEquals": ["States.ALL"], "IntervalSeconds": 3, "MaxAttempts": 5, "BackoffRate": 2 }
+      ],
+      "Next": "CheckedInDuringGrace"
+    },
+    "CheckedInDuringGrace": {
+      "Type": "Choice",
+      "Choices": [{ "Variable": "$.check.done", "BooleanEquals": true, "Next": "Complete" }],
+      "Default": "NotifyContacts"
+    },
+    "NotifyContacts": {
+      "Type": "Task",
+      "Resource": "${RescueArn}",
+      "Parameters": { "op": "alert", "plan.$": "$" },
+      "Retry": [
+        { "ErrorEquals": ["States.ALL"], "IntervalSeconds": 10, "MaxAttempts": 5, "BackoffRate": 2 }
+      ],
+      "End": true
+    },
+    "Complete": { "Type": "Succeed" }
+  }
+}
